@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud-Covered Cuisine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="overlay">
+        <h1 class="panel-title" style="font-size: 26px; margin-bottom: 10px;">Cloud-Covered Cuisine</h1>
+        <p style="font-size: 9px; color: #f0a500; margin-bottom: 30px;">A High-Altitude Cooking Adventure</p>
+        <div class="login-box">
+            <input id="username-input" type="text" placeholder="ENTER PILOT NAME" class="login-input" maxlength="20">
+            <button id="new-game-btn" class="btn">NEW GAME</button>
+            <button id="continue-btn" class="btn" style="border-color: #555;">CONTINUE</button>
+            <p id="login-error" style="color: #ff4444; font-size: 8px; min-height: 16px;"></p>
+        </div>
+    </div>
+
+    <!-- STORY SCREEN -->
+    <div id="story-screen" class="overlay" style="display:none;">
+        <div class="story-content">
+            <p id="story-text">Loading story...</p>
+            <button id="next-story-btn" class="btn">NEXT >></button>
+        </div>
+    </div>
+
+    <!-- END SCREEN (Victory / Game Over) -->
+    <div id="end-screen" class="overlay" style="display:none;">
+        <img id="end-dish-img" src="" alt="" style="display:none; width:160px; height:160px; object-fit:contain; image-rendering:pixelated; margin-bottom:20px;">
+        <h1 id="end-title" class="panel-title" style="font-size: 28px; margin-bottom: 20px;"></h1>
+        <p id="end-msg" style="font-size: 11px; color: #f0a500; margin-bottom: 30px; text-align: center;"></p>
+        <button id="play-again-btn" class="btn">PLAY AGAIN</button>
+    </div>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="topbar-label">MAP</span>
+            <span class="topbar-sep">>>>></span>
+            <span id="location-text">Location: ---</span>
+        </div>
+        <div class="topbar-right">
+            <span id="lives-text" style="color: #ff4444; letter-spacing: 4px;">♥♥♥</span>
+            <span class="topbar-sep">/</span>
+            <span id="dish-text">Dish: ---</span>
+            <span class="topbar-sep">/</span>
+            <span id="country-text" style="color: #f0a500;">---</span>
+        </div>
+    </header>
+
+    <!-- GAME AREA -->
+    <main class="game-area">
+        <p class="panel-label">MISSION PANEL</p>
+        <h1 class="panel-title" id="mission-title">Cloud-Covered Cuisine</h1>
+
+        <div class="game-box" id="game-box">
+            <div id="main-animation">
+                <div id="player"></div>
+                <div id="npc"></div>
+                <div id="message-banner" style="display:none;"></div>
+            </div>
+            <!-- Ingredient / Dish sprite popup -->
+            <div id="sprite-popup" class="sprite-popup">
+                <img id="sprite-img" src="" alt="">
+                <p id="sprite-label"></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ANSWER BUTTONS (question row + 3 buttons) -->
+    <div id="answers" class="answers">
+        <div id="question-display" class="question-display">
+            <span id="question-label"></span>
+        </div>
+        <button class="btn" onclick="submitChoice('a')">
+            <span class="btn-key">A</span> <span id="btn-a-text">...</span>
+        </button>
+        <button class="btn" onclick="submitChoice('b')">
+            <span class="btn-key">B</span> <span id="btn-b-text">...</span>
+        </button>
+        <button class="btn" onclick="submitChoice('c')">
+            <span class="btn-key">C</span> <span id="btn-c-text">...</span>
+        </button>
+    </div>
+
+</div>
+
+<script type="module" src="{{ url_for('static', filename='jscomponents/script.js') }}"></script>
+</body>
+</html>

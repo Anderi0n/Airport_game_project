@@ -1,0 +1,313 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: #0d0d0d;
+    color: #e8e8e8;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Prevents scrolling during animations */
+}
+
+/* ============================================================
+   2. MAIN LAYOUT (The Page Container)
+   ============================================================ */
+.page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Topbar Navigation */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: #141414;
+    border-bottom: 3px solid #f0a500;
+    font-size: 12px;
+    z-index: 10;
+}
+
+.topbar-label { color: #f0a500; }
+.topbar-sep { color: #333; margin: 0 5px; }
+#location-text, #dish-text, #country-text { color: #ccc; }
+
+/* ============================================================
+   3. GAME AREA & VISUAL BOX
+   ============================================================ */
+.game-area {
+    flex: 1; /* Fills the space between topbar and buttons */
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 0;
+    background: #0d0d0d;
+}
+
+.panel-label {
+    font-size: 8px;
+    color: #f0a500;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.panel-title {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(240, 165, 0, 0.5);
+}
+
+
+/* The Background Image Container */
+#main-animation {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    /* Default: Village Scene */
+    background: url('/static/image/8-bit-graphics-pixels-scene-with-village.jpg') center/cover no-repeat;
+    transition: opacity 0.8s ease-in-out;
+}
+
+/* --- 1. REMOVE CONVO-MODE --- */
+/* (Delete the .convo-mode block from your CSS entirely) */
+
+/* --- 2. UPDATED FLIGHT-MODE --- */
+#main-animation.flight-mode {
+    background-image: url('/static/image/sky.jpg') ;
+    background-repeat: repeat-x ;
+    background-size: auto 100% ;
+    background-attachment: scroll ;
+    image-rendering: pixelated;
+    transition: none ;
+}
+
+
+
+
+#main-animation {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: url('/static/image/8-bit-graphics-pixels-scene-with-village.jpg') center/cover no-repeat;
+}
+
+#main-animation.flight-mode {
+    background-image: url('/static/image/sky.jpg') !important;
+    background-repeat: repeat-x !important;
+    background-size: auto 100% !important;
+    transition: none !important;
+}
+
+/* CHARACTERS */
+#player, #npc {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    bottom: 20%;
+    image-rendering: pixelated;
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
+}
+
+#npc { left: 500px; background-image: url('/static/image/npc.png'); display: none; }
+
+
+.game-box {
+    width: 100%;
+    /* Use aspect-ratio to keep the background proportions perfect */
+    aspect-ratio: 16 / 7;
+    border-top: 3px solid #f0a500;
+    border-bottom: 3px solid #f0a500;
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+    /* This prevents the box from shrinking when UI pops up */
+    flex-shrink: 0;
+}
+
+/* 2. MAKE THE BANNER FLOAT (Absolute) */
+#message-banner {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.88);
+    color: #f0a500;
+    padding: 18px 24px;
+    border-top: 3px solid #f0a500;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 16px;
+    line-height: 1.8;
+    z-index: 200;
+    min-height: 60px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+
+.answers {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(13, 13, 13, 0.95);
+    padding: 15px;
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+    z-index: 110;
+}
+
+.question-display {
+    grid-column: 1 / -1;
+    background: #0d0d0d;
+    border: 2px solid #f0a500;
+    padding: 16px 20px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: #f0a500;
+    line-height: 2;
+    text-align: center;
+}
+
+/* SPRITE POPUP */
+.sprite-popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.82);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+}
+
+.sprite-popup img {
+    image-rendering: pixelated;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    animation: popIn 0.3s ease;
+}
+
+.sprite-popup p {
+    color: #f0a500;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* LOGIN */
+.login-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 320px;
+    align-items: stretch;
+}
+
+.login-input {
+    padding: 14px;
+    background: #111;
+    border: 2px solid #f0a500;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    text-align: center;
+    outline: none;
+}
+
+.login-input::placeholder {
+    color: #555;
+}
+
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    text-align: center;
+    padding: 20px;
+}
+
+.story-content {
+    max-width: 600px;
+    padding: 30px;
+    border: 4px double #f0a500;
+    background: #111;
+}
+
+#story-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #f0a500;
+    margin-bottom: 25px;
+}
+
+
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+    background: #1a1a1a;
+    border: 2px solid #333;
+    color: #ccc;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.1s;
+    box-shadow: 0 4px 0 #000;
+}
+
+.btn:hover {
+    background: #252525;
+    border-color: #f0a500;
+    color: #fff;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.btn-key {
+    color: #f0a500;
+    font-weight: bold;
+}
+
+/* Helpers */
+.fade-out { opacity: 0; }
